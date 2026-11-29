@@ -589,7 +589,8 @@ const VIDEOS={
   '28110302':'V8hPqsxDDKY', /* G19 Grp B: Haileybury Astana v Stamford American International School */
   '28110303':'GBqnRWWpMQk', /* G16 Grp A: Aci Koleji Antalya v British School of Brussels */
   '28110300':'fKJic-YkjTg', /* G19 Grp B: Cambridge School of Bucharest v Haileybury Astana */
-  '28110304':'rXFj6mQkI40'  /* G19 Grp B: Stamford American International School v Cambridge School of Bucharest */
+  '28110304':'rXFj6mQkI40', /* G19 Grp B: Stamford American International School v Cambridge School of Bucharest */
+  '29110300':'lw3hl8BNST8'  /* G16 Grp A: Swiss International School Dubai v Atatürk Anatolian High School */
 };
 /* Team videos shown at the top of each team's Squad tab, keyed by team id. */
 const TEAM_VIDEOS={
@@ -675,7 +676,10 @@ const INFO_DEFAULT={
 /* ---------- State ---------- */
 let SCORES={}, PLAYERS={}, ORDER={}, MVP={}, INFO=Object.assign({},INFO_DEFAULT);
 let db=true, canWrite=false, editing=false, readOnlyHard=false;
-let fDay='28', fDiv='all', fTeam='';
+/* Matches tab opens on today's tournament day (Antalya time, UTC+3): before the event the first day, after it the last day. */
+const todayDay=()=>{const t=new Date(Date.now()+3*3600e3),k=t.getUTCFullYear()*10000+(t.getUTCMonth()+1)*100+t.getUTCDate();
+  return k<20261129?'28':k===20261129?'29':'30';};
+let fDay=todayDay(), fDiv='all', fTeam='';
 const $=s=>document.querySelector(s);
 const el=(tag,attrs,...kids)=>{const e=document.createElement(tag);if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='text')e.textContent=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;};
 const tn=id=>TEAMS[id]?TEAMS[id][0]:id, tc=id=>TEAMS[id]?TEAMS[id][1]:'?';

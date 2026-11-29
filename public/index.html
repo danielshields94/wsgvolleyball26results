@@ -698,7 +698,10 @@ function manualOrder(div,g){const o=ORDER[div+'-'+g];const ids=DIVS[div].groups[
   if(set.size!==ids.length||!ids.every(i=>set.has(i)))return null;return {ids:o.ids.slice(),final:o.final===true};}
 function groupDone(div,g){const mo=manualOrder(div,g);if(mo&&mo.final)return true;return BASE.filter(x=>x.div===div&&x.grp===g).every(x=>result(match(x.no)));}
 function resolveSlot(div,sl){if(sl.g){if(!groupDone(div,sl.g))return null;const t=standings(div,sl.g)[sl.p-1];return t?t.id:null;}
-  const r=result(match(sl.w||sl.l));if(!r)return null;const mm=match(sl.w||sl.l);return sl.w?r.winner:(r.winner===mm.h?mm.a:mm.h);}
+  const r=result(match(sl.w||sl.l));if(!r)return null;const mm=match(sl.w||sl.l);
+  /* Exhibition teams never progress: if one wins, its opponent takes the winner's place and it takes the loser's place */
+  const loser=r.winner===mm.h?mm.a:mm.h,up=isExb(r.winner)?loser:r.winner,down=isExb(r.winner)?r.winner:loser;
+  return sl.w?up:down;}
 function match(no){if(MEMO[no])return MEMO[no];const b=BASE.find(m=>m.no===no);const s=SCORES[no]||{};
   const m=Object.assign({},b,{time:/^\d\d:\d\d$/.test(s.time||'')?s.time:b.time,court:(s.court>=1&&s.court<=4)?s.court:b.court,sets:Array.isArray(s.sets)?s.sets:[],status:['live','final'].includes(s.status)?s.status:'',note:str(s.note,300),mvp:str(s.mvp,80)});
   if(b.allstar){m.hL='WSG All-Star Matches';m.aL='U16 & U19 · selected players from every team';MEMO[no]=m;return m;}
